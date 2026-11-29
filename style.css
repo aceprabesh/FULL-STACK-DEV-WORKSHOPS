@@ -1,0 +1,447 @@
+/* ==========================================
+   1. BASIC RESET AND GLOBAL STYLES
+   ========================================== */
+
+/* Remove default spacing and make sizes easier to calculate */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Smooth scroll when clicking menu links */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f4f6fb;
+}
+
+/* Images and videos never go outside their box */
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   2. HEADER (Flexbox)
+   ========================================== */
+.site-header {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  flex-direction: row;             /* logo and menu side by side */
+  justify-content: space-between;  /* logo left, menu right */
+  align-items: center;             /* center vertically */
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Logo + site name */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  border-radius: 50%;   /* round logo */
+}
+
+.brand h1 {
+  font-size: 1.8rem;
+}
+
+.brand p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+
+/* ==========================================
+   3. NAVIGATION MENU (Flexbox)
+   ========================================== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;   /* links move to next line if no space */
+  gap: 10px;
+}
+
+.nav-links a {
+  display: block;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+/* Hover effect on menu links */
+.nav-links a:hover {
+  background: #facc15;
+  color: #1e3a8a;
+  text-decoration: none;
+}
+
+
+/* ==========================================
+   4. MAIN LAYOUT: CONTENT + SIDEBAR (CSS Grid)
+   ========================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;   /* main is 3 parts, sidebar 1 part */
+  gap: 25px;
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+/* White box style for every section */
+section {
+  background: #fff;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================
+   5. HERO / WELCOME SECTION
+   ========================================== */
+.hero {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  color: #fff;
+  text-align: center;
+  padding: 50px 25px;
+}
+
+.hero h2 {
+  color: #fff;
+  font-size: 2rem;
+}
+
+/* Yellow button */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 22px;
+  background: #facc15;
+  color: #1e3a8a;
+  font-weight: bold;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  text-decoration: none;
+  transform: scale(1.05);   /* grows a little */
+}
+
+
+/* ==========================================
+   6. COURSE CARDS (CSS Grid)
+   ========================================== */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;   /* crop image nicely */
+}
+
+.card h3 {
+  color: #1e3a8a;
+  padding: 12px 15px 0;
+}
+
+.card p {
+  font-size: 0.95rem;
+  padding: 0 15px 15px;
+}
+
+/* Hover effect: card lifts up */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Featured card takes 2 columns (grid spanning) */
+.featured {
+  grid-column: span 2;
+}
+
+
+/* ==========================================
+   7. STUDY MATERIALS (Flexbox)
+   ========================================== */
+.material-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;   /* all boxes same height */
+  gap: 20px;
+}
+
+.material {
+  flex: 1 1 200px;   /* grow, shrink, minimum 200px wide */
+  background: #eef2ff;
+  border-left: 5px solid #2563eb;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.material ul {
+  margin: 10px 0 0 20px;
+}
+
+
+/* ==========================================
+   8. MULTIMEDIA (image, video, audio)
+   ========================================== */
+.media-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+figure {
+  flex: 1 1 280px;
+  background: #f8fafc;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+figure img,
+figure video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+  margin-top: 8px;
+}
+
+.audio-box {
+  margin-top: 20px;
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+
+/* ==========================================
+   9. ANNOUNCEMENTS
+   ========================================== */
+.notice {
+  padding: 12px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+/* No line under the last notice */
+.notice:last-child {
+  border-bottom: none;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+
+/* ==========================================
+   10. SIDEBAR
+   ========================================== */
+aside {
+  display: flex;
+  flex-direction: column;   /* boxes stacked on top of each other */
+  gap: 20px;
+}
+
+.side-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.side-box h3 {
+  color: #1e3a8a;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #facc15;
+}
+
+.side-box ul,
+.side-box ol {
+  padding-left: 20px;
+}
+
+/* Light yellow tip box */
+.tip {
+  background: #fef9c3;
+}
+
+
+/* ==========================================
+   11. FOOTER (CSS Grid)
+   ========================================== */
+footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 30px 20px 15px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 columns */
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+footer h4 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+footer a {
+  color: #facc15;
+}
+
+.copy {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #334155;
+}
+
+
+/* ==========================================
+   12. TABLET (screens 900px and smaller)
+   ========================================== */
+@media (max-width: 900px) {
+
+  /* Header: logo on top, menu below, centered */
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  /* Sidebar moves below the main content */
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar boxes sit side by side */
+  aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .side-box {
+    flex: 1 1 250px;
+  }
+
+  /* Courses: 2 columns instead of 3 */
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ==========================================
+   13. MOBILE (screens 600px and smaller)
+   ========================================== */
+@media (max-width: 600px) {
+
+  /* Menu links stacked one below another */
+  nav {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Courses: 1 column */
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured {
+    grid-column: span 1;
+  }
+
+  /* Sidebar boxes stacked again */
+  aside {
+    flex-direction: column;
+  }
+
+  /* Footer: 1 column, centered */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  /* Smaller text and spacing */
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  section {
+    padding: 18px;
+  }
+}

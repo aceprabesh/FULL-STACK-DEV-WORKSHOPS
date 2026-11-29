@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone and tablet screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnNest | Student Learning Resource Platform</title>
+  <!-- Connect our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER (branding + menu) ================= -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="https://placehold.co/60x60/facc15/1e3a8a?text=LN" alt="LearnNest logo">
+      <div>
+        <h1>LearnNest</h1>
+        <p>Your one-stop place for study resources</p>
+      </div>
+    </div>
+
+    <!-- Navigation menu: links jump to sections on this page -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#materials">Study Materials</a></li>
+        <li><a href="#media">Multimedia</a></li>
+        <li><a href="#news">Announcements</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= PAGE LAYOUT (main + sidebar) ================= -->
+  <div class="layout">
+
+    <!-- ---------- MAIN CONTENT ---------- -->
+    <main>
+
+      <!-- Section 1: Welcome -->
+      <section id="home" class="hero">
+        <h2>Learn Anytime, Anywhere</h2>
+        <p>Free notes, tutorials, videos and podcasts to help you study smarter and pass your exams.</p>
+        <a href="#courses" class="btn">Browse Courses</a>
+      </section>
+
+      <!-- Section 2: Courses (shown as cards using CSS Grid) -->
+      <section id="courses">
+        <h2>Popular Courses</h2>
+        <div class="course-grid">
+
+          <!-- This card is bigger: it spans 2 columns -->
+          <article class="card featured">
+            <img src="https://placehold.co/800x300/2563eb/ffffff?text=Web+Development" alt="Banner for the Web Development course">
+            <h3>Web Development (Featured)</h3>
+            <p>Build websites from scratch with HTML and CSS. Perfect for beginners.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/400x300/16a34a/ffffff?text=Python" alt="Banner for the Python Programming course">
+            <h3>Python Programming</h3>
+            <p>Learn variables, loops and functions step by step.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/400x300/dc2626/ffffff?text=Databases" alt="Banner for the Database Systems course">
+            <h3>Database Systems</h3>
+            <p>Understand tables, keys and SQL queries.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/400x300/9333ea/ffffff?text=Networking" alt="Banner for the Computer Networks course">
+            <h3>Computer Networks</h3>
+            <p>Learn how data travels across the internet.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://placehold.co/400x300/ea580c/ffffff?text=Maths" alt="Banner for the Discrete Maths course">
+            <h3>Discrete Maths</h3>
+            <p>Sets, logic and graphs explained simply.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Section 3: Study Materials (shown as boxes using Flexbox) -->
+      <section id="materials">
+        <h2>Study Materials</h2>
+        <div class="material-list">
+
+          <div class="material">
+            <h3>HTML Notes</h3>
+            <ul>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN HTML Guide</a></li>
+              <li>Semantic tags</li>
+              <li>Forms and tables</li>
+            </ul>
+          </div>
+
+          <div class="material">
+            <h3>CSS Notes</h3>
+            <ul>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Guide</a></li>
+              <li>Colors and fonts</li>
+              <li>Box model</li>
+            </ul>
+          </div>
+
+          <div class="material">
+            <h3>Layout Guides</h3>
+            <ul>
+              <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">Flexbox Guide</a></li>
+              <li><a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank">CSS Grid Guide</a></li>
+              <li>Media queries</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 4: Multimedia (image, video and audio) -->
+      <section id="media">
+        <h2>Multimedia Learning</h2>
+        <div class="media-box">
+
+          <!-- Image with a caption -->
+          <figure>
+            <img src="https://placehold.co/600x340/1e3a8a/ffffff?text=Group+Study+Session" alt="Students studying together in the library">
+            <figcaption>Students working together in a group study session.</figcaption>
+          </figure>
+
+          <!-- Video with play controls (sample file: replace with your own lesson video) -->
+          <figure>
+            <video controls>
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Video lesson: Introduction to Web Design.</figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Audio with play controls (sample file: replace with your own podcast) -->
+        <div class="audio-box">
+          <h3>Study Podcast</h3>
+          <p>Listen to a short revision tip while you travel.</p>
+          <audio controls>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+      </section>
+
+      <!-- Section 5: Announcements -->
+      <section id="news">
+        <h2>Announcements</h2>
+
+        <article class="notice">
+          <h3>New CSS Grid tutorial added</h3>
+          <p class="date">Posted: 25 Nov 2026</p>
+          <p>A new step-by-step tutorial on CSS Grid is now in Study Materials.</p>
+        </article>
+
+        <article class="notice">
+          <h3>Library open on Saturdays</h3>
+          <p class="date">Posted: 20 Nov 2026</p>
+          <p>The library will now open from 10 AM to 4 PM every Saturday.</p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ---------- SIDEBAR ---------- -->
+    <aside>
+      <div class="side-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
+          <li><a href="https://www.freecodecamp.org/" target="_blank">freeCodeCamp</a></li>
+          <li><a href="https://www.khanacademy.org/" target="_blank">Khan Academy</a></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>Upcoming Deadlines</h3>
+        <ol>
+          <li>Web project – 5 Dec</li>
+          <li>Python quiz – 10 Dec</li>
+          <li>Final exam – 20 Dec</li>
+        </ol>
+      </div>
+
+      <div class="side-box tip">
+        <h3>Study Tip</h3>
+        <p>Study for 25 minutes, then take a 5-minute break. Repeat!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>About</h4>
+        <p>LearnNest helps students find free learning resources in one place.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: <a href="mailto:info@learnnest.edu">info@learnnest.edu</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="#home">Home</a> | <a href="#courses">Courses</a> | <a href="#news">News</a></p>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 LearnNest. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
