@@ -13,138 +13,175 @@
 
   <!-- top bar: logo + nav -->
   <header>
-    <a href="#home" class="logo">Study<span>Nest</span></a>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#resources">Resources</a></li>
-        <li><a href="#media">Multimedia</a></li>
-        <li><a href="#announcements">Announcements</a></li>
-      </ul>
-    </nav>
+    <div class="header-inner">
+      <a href="#home" class="logo">Study<span>Nest</span></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#media">Multimedia</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <div class="layout">
+  <div class="page-wrap">
 
-    <main>
-
-      <!-- hero / intro -->
-      <section id="home" class="hero">
-        <img src="images/library.jpg" alt="Library shelves filled with books">
-        <div class="hero-text">
-          <h1>Learn anytime, anywhere</h1>
-          <p>Free notes, courses and media to help you study and pass your exams.</p>
+    <!-- hero / intro -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <span class="hero-tag">5CS045 &middot; Student Learning Hub</span>
+        <h1>Learn anytime, anywhere</h1>
+        <p>Free notes, structured courses, and study media to help you stay consistent and pass your exams.</p>
+        <div class="hero-actions">
           <a href="#courses" class="btn">Browse courses</a>
+          <a href="#resources" class="btn btn-secondary">Study materials</a>
         </div>
-      </section>
+      </div>
+      <div class="hero-media">
+        <img src="images/library.jpg" alt="Library shelves filled with books">
+      </div>
+    </section>
 
-      <!-- course grid -->
-      <section id="courses">
-        <h2>Courses</h2>
-        <div class="course-grid">
+    <div class="layout">
 
-          <article class="course featured">
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"></polyline><polyline points="16 6 22 12 16 18"></polyline></svg>
-            <h3>Web Development</h3>
-            <p>HTML, CSS and JavaScript from the ground up.</p>
-            <a href="#">View course</a>
-          </article>
+      <main>
 
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="20" y1="20" x2="20" y2="14"></line></svg>
-            <h3>Mathematics</h3>
-            <p>Algebra, calculus and statistics.</p>
-            <a href="#">View course</a>
-          </article>
+        <!-- course grid -->
+        <section id="courses">
+          <div class="section-head">
+            <h2>Courses</h2>
+            <span class="section-count">4 modules</span>
+          </div>
+          <div class="course-grid">
 
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-            <h3>Database Systems</h3>
-            <p>SQL, normalisation and design.</p>
-            <a href="#">View course</a>
-          </article>
+            <article class="course">
+              <img src="images/laptop.jpg" alt="Student typing code on a laptop">
+              <div class="course-body">
+                <span class="course-meta is-beginner">Beginner &middot; 6 weeks</span>
+                <h3>Web Development</h3>
+                <p>HTML, CSS and JavaScript from the ground up.</p>
+                <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
 
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><circle cx="4" cy="6" r="2"></circle><circle cx="20" cy="6" r="2"></circle><circle cx="4" cy="18" r="2"></circle><circle cx="20" cy="18" r="2"></circle><line x1="12" y1="12" x2="4" y2="6"></line><line x1="12" y1="12" x2="20" y2="6"></line><line x1="12" y1="12" x2="4" y2="18"></line><line x1="12" y1="12" x2="20" y2="18"></line></svg>
-            <h3>Networking</h3>
-            <p>How data moves across the internet.</p>
-            <a href="#">View course</a>
-          </article>
+            <article class="course">
+              <img src="images/book.jpg" alt="Open mathematics textbook on a desk">
+              <div class="course-body">
+                <span class="course-meta is-beginner">Beginner &middot; 5 weeks</span>
+                <h3>Mathematics</h3>
+                <p>Algebra, calculus and statistics.</p>
+                <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
 
-        </div>
-      </section>
+            <article class="course">
+              <img src="images/library.jpg" alt="Bookshelves in a university library">
+              <div class="course-body">
+                <span class="course-meta">Intermediate &middot; 4 weeks</span>
+                <h3>Database Systems</h3>
+                <p>SQL, normalisation and design.</p>
+                <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
 
-      <!-- downloadable materials -->
-      <section id="resources">
-        <h2>Study Materials</h2>
-        <div class="resource-list">
+            <article class="course">
+              <img src="images/laptop.jpg" alt="Laptop set up for network study">
+              <div class="course-body">
+                <span class="course-meta">Intermediate &middot; 4 weeks</span>
+                <h3>Networking</h3>
+                <p>How data moves across the internet.</p>
+                <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
 
-          <article class="resource">
-            <figure>
-              <img src="images/book.jpg" alt="Open book on a desk">
-              <figcaption>Lecture Notes</figcaption>
-            </figure>
-            <p>Weekly notes for every module, ready to download.</p>
-          </article>
+          </div>
+        </section>
 
-          <article class="resource">
-            <figure>
-              <img src="images/laptop.jpg" alt="Student typing on a laptop">
-              <figcaption>Practice Exercises</figcaption>
-            </figure>
-            <p>Short exercises to check your understanding after each topic.</p>
-          </article>
+        <!-- downloadable materials -->
+        <section id="resources">
+          <div class="section-head">
+            <h2>Study Materials</h2>
+            <span class="section-count">Downloads</span>
+          </div>
+          <div class="resource-list">
 
-        </div>
-      </section>
+            <article class="resource">
+              <figure>
+                <img src="images/book.jpg" alt="Open book on a desk">
+                <figcaption>Lecture Notes</figcaption>
+              </figure>
+              <p>Weekly notes for every module, ready to download.</p>
+            </article>
 
-      <!-- video + audio -->
-      <section id="media">
-        <h2>Multimedia</h2>
+            <article class="resource">
+              <figure>
+                <img src="images/laptop.jpg" alt="Student typing on a laptop">
+                <figcaption>Practice Exercises</figcaption>
+              </figure>
+              <p>Short exercises to check your understanding after each topic.</p>
+            </article>
 
-        <div class="media-item">
-          <h3>Study Tip Video</h3>
-          <video controls width="480" poster="images/laptop.jpg">
-            <source src="media/study-clip.mp4" type="video/mp4">
-            Your browser does not support video.
-          </video>
-        </div>
+          </div>
+        </section>
 
-        <div class="media-item">
-          <h3>Focus Music</h3>
-          <audio controls>
-            <source src="media/study-music.mp3" type="audio/mpeg">
-            Your browser does not support audio.
-          </audio>
-        </div>
-      </section>
+        <!-- video + audio -->
+        <section id="media">
+          <div class="section-head">
+            <h2>Multimedia</h2>
+            <span class="section-count">Video &amp; Audio</span>
+          </div>
+          <div class="media-grid">
+            <div class="media-item">
+              <h3>Study Tip Video</h3>
+              <video controls poster="images/laptop.jpg">
+                <source src="media/study-clip.mp4" type="video/mp4">
+                Your browser does not support video.
+              </video>
+            </div>
 
-      <!-- announcements -->
-      <section id="announcements">
-        <h2>Announcements</h2>
-        <ul class="announcement-list">
-          <li><strong>12 Jan</strong> - New database module notes added.</li>
-          <li><strong>05 Jan</strong> - Library opens late during exam week.</li>
-          <li><strong>28 Dec</strong> - Winter break starts.</li>
+            <div class="media-item">
+              <h3>Focus Music</h3>
+              <audio controls>
+                <source src="media/study-music.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+              </audio>
+            </div>
+          </div>
+        </section>
+
+        <!-- announcements -->
+        <section id="announcements">
+          <div class="section-head">
+            <h2>Announcements</h2>
+            <span class="section-count">Latest updates</span>
+          </div>
+          <ul class="announcement-list">
+            <li><strong>12 Jan</strong><span>New database module notes added.</span></li>
+            <li><strong>05 Jan</strong><span>Library opens late during exam week.</span></li>
+            <li><strong>28 Dec</strong><span>Winter break starts.</span></li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- sidebar -->
+      <aside>
+        <h2>On This Page</h2>
+        <ul class="jump-list">
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Study materials</a></li>
+          <li><a href="#media">Multimedia</a></li>
+          <li><a href="#announcements">Announcements</a></li>
         </ul>
-      </section>
 
-    </main>
+        <h2>About</h2>
+        <p class="about-text">StudyNest is a small, student-run collection of notes, courses and media, built to make studying a bit less chaotic.</p>
+      </aside>
 
-    <!-- sidebar -->
-    <aside>
-      <h2>On This Page</h2>
-      <ul class="jump-list">
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#resources">Study materials</a></li>
-        <li><a href="#media">Multimedia</a></li>
-        <li><a href="#announcements">Announcements</a></li>
-      </ul>
-
-      <h2>About</h2>
-      <p class="about-text">StudyNest is a small, student-run collection of notes, courses and media, built to make studying a bit less chaotic.</p>
-    </aside>
+    </div>
 
   </div>
 
