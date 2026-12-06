@@ -1,4 +1,4 @@
-/* 5CS045 Week 1 Workshop - Student Learning Resource Platform */
+/* 5CS045 Week 2 Workshop - Student Learning Resource Platform */
 
 :root {
   --ink: #1b2027;
@@ -221,7 +221,7 @@ aside h2:not(:first-child) {
 
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.3rem;
 }
 
@@ -230,12 +230,31 @@ aside h2:not(:first-child) {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .course:hover {
   border-color: var(--accent);
   box-shadow: 0 6px 16px rgba(27, 32, 39, 0.06);
+}
+
+.course img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 0.9rem;
+}
+
+.course-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
 }
 
 .course h3 {
@@ -245,6 +264,7 @@ aside h2:not(:first-child) {
 .course p {
   color: var(--muted);
   font-size: 0.92rem;
+  flex: 1;
 }
 
 .course a {
@@ -280,6 +300,33 @@ aside h2:not(:first-child) {
 
 .course.featured .icon {
   stroke: #fff;
+}
+
+/* ---- course at a glance ---- */
+
+.glance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.glance-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1.2rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.total-time {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.total-time strong {
+  color: var(--primary);
 }
 
 /* ---- resource cards ---- */

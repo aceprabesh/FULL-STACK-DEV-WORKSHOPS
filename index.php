@@ -1,3 +1,53 @@
+<?php
+require_once 'functions.php';
+
+$featuredCourses = [
+  [
+    "title" => "Web Development",
+    "description" => "HTML, CSS and JavaScript from the ground up.",
+    "image" => "images/laptop.jpg",
+    "alt" => "Student typing code on a laptop",
+    "category" => [
+      "Level" => "Beginner",
+      "Length" => "6 weeks"
+    ]
+  ],
+  [
+    "title" => "Mathematics",
+    "description" => "Algebra, calculus and statistics.",
+    "image" => "images/book.jpg",
+    "alt" => "Open mathematics textbook on a desk",
+    "category" => [
+      "Level" => "Beginner",
+      "Length" => "5 weeks"
+    ]
+  ],
+  [
+    "title" => "Database Systems",
+    "description" => "SQL, normalisation and design.",
+    "image" => "images/library.jpg",
+    "alt" => "Bookshelves in a university library",
+    "category" => [
+      "Level" => "Intermediate",
+      "Length" => "4 weeks"
+    ]
+  ],
+  [
+    "title" => "Networking",
+    "description" => "How data moves across the internet.",
+    "image" => "images/laptop.jpg",
+    "alt" => "Laptop set up for network study",
+    "category" => [
+      "Level" => "Intermediate",
+      "Length" => "4 weeks"
+    ]
+  ]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,36 +93,47 @@
       <section id="courses">
         <h2>Courses</h2>
         <div class="course-grid">
-
-          <article class="course featured">
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"></polyline><polyline points="16 6 22 12 16 18"></polyline></svg>
-            <h3>Web Development</h3>
-            <p>HTML, CSS and JavaScript from the ground up.</p>
-            <a href="#">View course</a>
-          </article>
-
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="20" y1="20" x2="20" y2="14"></line></svg>
-            <h3>Mathematics</h3>
-            <p>Algebra, calculus and statistics.</p>
-            <a href="#">View course</a>
-          </article>
-
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-            <h3>Database Systems</h3>
-            <p>SQL, normalisation and design.</p>
-            <a href="#">View course</a>
-          </article>
-
-          <article class="course">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><circle cx="4" cy="6" r="2"></circle><circle cx="20" cy="6" r="2"></circle><circle cx="4" cy="18" r="2"></circle><circle cx="20" cy="18" r="2"></circle><line x1="12" y1="12" x2="4" y2="6"></line><line x1="12" y1="12" x2="20" y2="6"></line><line x1="12" y1="12" x2="4" y2="18"></line><line x1="12" y1="12" x2="20" y2="18"></line></svg>
-            <h3>Networking</h3>
-            <p>How data moves across the internet.</p>
-            <a href="#">View course</a>
-          </article>
-
+          <?php foreach ($featuredCourses as $course): ?>
+            <article class="course">
+              <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
+              <span class="course-meta">
+                <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
+              </span>
+              <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
+              <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
+              <a href="#">View course</a>
+            </article>
+          <?php endforeach; ?>
         </div>
+      </section>
+
+      <!-- beginner courses (array_filter) -->
+      <section id="beginner-courses">
+        <h2>Beginner Courses</h2>
+        <div class="course-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+            <article class="course">
+              <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
+              <span class="course-meta">
+                <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
+              </span>
+              <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
+              <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
+              <a href="#">View course</a>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+
+      <!-- course at a glance (array_map + array_reduce) -->
+      <section id="course-glance">
+        <h2>Course at a Glance</h2>
+        <ul class="glance-list">
+          <?php foreach ($courseSummaries as $summary): ?>
+            <li><?= htmlspecialchars($summary, ENT_QUOTES, "UTF-8") ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="total-time">Total study time: <strong><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?></strong></p>
       </section>
 
       <!-- downloadable materials -->
@@ -137,6 +198,8 @@
       <h2>On This Page</h2>
       <ul class="jump-list">
         <li><a href="#courses">Courses</a></li>
+        <li><a href="#beginner-courses">Beginner courses</a></li>
+        <li><a href="#course-glance">Course at a glance</a></li>
         <li><a href="#resources">Study materials</a></li>
         <li><a href="#media">Multimedia</a></li>
         <li><a href="#announcements">Announcements</a></li>
