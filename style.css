@@ -1,13 +1,14 @@
 /* 5CS045 Week 1 Workshop - Student Learning Resource Platform */
 
 :root {
-  --ink: #23272f;
-  --muted: #6b7280;
-  --bg: #f7f7f5;
+  --ink: #1b2027;
+  --muted: #667085;
+  --bg: #f7f7f6;
   --card: #ffffff;
-  --primary: #2b4c7e;
-  --accent: #e0923d;
-  --border: #e3e1db;
+  --primary: #203a5c;
+  --primary-dark: #16283f;
+  --accent: #b4813a;
+  --border: #e6e4df;
 }
 
 * {
@@ -16,10 +17,11 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -34,14 +36,31 @@ a {
 
 h1, h2, h3 {
   margin: 0 0 0.5em;
-  line-height: 1.2;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.3rem;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: 1.5rem;
-  border-bottom: 2px solid var(--primary);
-  padding-bottom: 0.4rem;
-  margin-bottom: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 0.6rem;
+  border-radius: 2px;
 }
 
 /* ---- header ---- */
@@ -51,15 +70,19 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 2rem;
+  padding: 1.1rem 2rem;
   background: var(--card);
   border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .logo {
-  font-size: 1.3rem;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .logo span {
@@ -69,17 +92,23 @@ header {
 header nav ul {
   display: flex;
   list-style: none;
-  gap: 1.5rem;
+  gap: 1.8rem;
   margin: 0;
   padding: 0;
 }
 
 header nav a {
   color: var(--muted);
+  font-size: 0.93rem;
+  font-weight: 500;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 header nav a:hover {
-  color: var(--primary);
+  color: var(--ink);
+  border-color: var(--accent);
 }
 
 /* ---- page layout: main + sidebar ---- */
@@ -87,32 +116,59 @@ header nav a:hover {
 .layout {
   display: grid;
   grid-template-columns: 3fr 1fr;
-  gap: 2rem;
-  max-width: 1100px;
+  gap: 2.5rem;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2.5rem 2rem;
 }
 
 main section {
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+main section:last-child {
+  margin-bottom: 0;
 }
 
 aside {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1.5rem;
+  border-radius: 8px;
+  padding: 1.6rem;
   align-self: start;
 }
 
-aside ul {
+aside h2 {
+  font-size: 1.05rem;
+}
+
+aside h2:not(:first-child) {
+  margin-top: 1.8rem;
+}
+
+.jump-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-aside li {
-  margin-bottom: 0.7rem;
+.jump-list li {
+  margin-bottom: 0.6rem;
+}
+
+.jump-list a {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.jump-list a:hover {
+  color: var(--accent);
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
 }
 
 /* ---- hero ---- */
@@ -120,24 +176,24 @@ aside li {
 .hero {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 2.2rem;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .hero img {
   flex: 1;
   min-width: 0;
-  height: 260px;
+  height: 280px;
   object-fit: cover;
 }
 
 .hero-text {
   flex: 1;
   min-width: 0;
-  padding: 1.5rem 2rem 1.5rem 0;
+  padding: 1.6rem 2.2rem 1.6rem 0;
 }
 
 .hero-text p {
@@ -149,13 +205,16 @@ aside li {
   display: inline-block;
   background: var(--primary);
   color: #fff;
-  padding: 0.7rem 1.3rem;
-  border-radius: 4px;
-  margin-top: 0.5rem;
+  font-weight: 500;
+  font-size: 0.93rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 5px;
+  margin-top: 0.6rem;
+  transition: background 0.15s ease;
 }
 
 .btn:hover {
-  background: var(--accent);
+  background: var(--primary-dark);
 }
 
 /* ---- course cards ---- */
@@ -163,41 +222,60 @@ aside li {
 .course-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
+  gap: 1.3rem;
 }
 
 .course {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1.3rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 8px;
+  padding: 1.4rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .course:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(27, 32, 39, 0.06);
+}
+
+.course h3 {
+  font-size: 1.05rem;
+}
+
+.course p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.course a {
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
 .course.featured {
   grid-column: span 2;
   background: var(--primary);
-  color: #fff;
   border-color: var(--primary);
+  color: #fff;
 }
 
-.course.featured p,
+.course.featured p {
+  color: #c7d4e4;
+}
+
 .course.featured a {
-  color: #dce6f4;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.8;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.7rem;
 }
 
 .course.featured .icon {
@@ -209,13 +287,13 @@ aside li {
 .resource-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 1.3rem;
 }
 
 .resource {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   flex: 1 1 260px;
   overflow: hidden;
 }
@@ -227,13 +305,18 @@ aside li {
 }
 
 .resource figcaption {
-  font-weight: bold;
-  padding: 0.7rem 1rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 0.9rem 1.1rem 0;
 }
 
 .resource p {
   color: var(--muted);
-  padding: 0.4rem 1rem 1rem;
+  font-size: 0.92rem;
+  padding: 0.4rem 1.1rem 1.1rem;
   margin: 0;
 }
 
@@ -242,9 +325,13 @@ aside li {
 .media-item {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1.3rem;
-  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  padding: 1.4rem;
+  margin-bottom: 1.3rem;
+}
+
+.media-item h3 {
+  font-size: 1rem;
 }
 
 .media-item video,
@@ -264,18 +351,23 @@ aside li {
 .announcement-list li {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
   margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.announcement-list strong {
+  color: var(--primary);
 }
 
 /* ---- footer ---- */
 
 footer {
   text-align: center;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   border-top: 1px solid var(--border);
 }
 
@@ -300,13 +392,14 @@ footer {
 @media (max-width: 600px) {
   header {
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.9rem;
+    position: static;
   }
 
   header nav ul {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
+    gap: 1.1rem;
   }
 
   .hero {
@@ -314,7 +407,7 @@ footer {
   }
 
   .hero-text {
-    padding: 1.5rem;
+    padding: 1.6rem;
   }
 
   .course-grid {
@@ -326,6 +419,6 @@ footer {
   }
 
   .layout {
-    padding: 1.2rem;
+    padding: 1.3rem;
   }
 }
