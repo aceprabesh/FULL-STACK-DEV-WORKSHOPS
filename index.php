@@ -68,6 +68,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#courses">Courses</a></li>
+        <li><a href="#beginner-courses">Beginner</a></li>
         <li><a href="#resources">Resources</a></li>
         <li><a href="#media">Multimedia</a></li>
         <li><a href="#announcements">Announcements</a></li>
@@ -128,12 +129,14 @@ $totalWeeks = getTotalWeeks($featuredCourses);
       <!-- course at a glance (array_map + array_reduce) -->
       <section id="course-glance">
         <h2>Course at a Glance</h2>
-        <ul class="glance-list">
-          <?php foreach ($courseSummaries as $summary): ?>
-            <li><?= htmlspecialchars($summary, ENT_QUOTES, "UTF-8") ?></li>
-          <?php endforeach; ?>
-        </ul>
-        <p class="total-time">Total study time: <strong><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?></strong></p>
+        <div class="glance-card">
+          <ul class="glance-list">
+            <?php foreach ($courseSummaries as $summary): ?>
+              <li><?= htmlspecialchars($summary, ENT_QUOTES, "UTF-8") ?></li>
+            <?php endforeach; ?>
+          </ul>
+          <p class="total-time">Total study time: <strong><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?></strong></p>
+        </div>
       </section>
 
       <!-- downloadable materials -->
@@ -163,21 +166,22 @@ $totalWeeks = getTotalWeeks($featuredCourses);
       <!-- video + audio -->
       <section id="media">
         <h2>Multimedia</h2>
+        <div class="media-grid">
+          <div class="media-item">
+            <h3>Study Tip Video</h3>
+            <video controls poster="images/laptop.jpg">
+              <source src="media/study-clip.mp4" type="video/mp4">
+              Your browser does not support video.
+            </video>
+          </div>
 
-        <div class="media-item">
-          <h3>Study Tip Video</h3>
-          <video controls width="480" poster="images/laptop.jpg">
-            <source src="media/study-clip.mp4" type="video/mp4">
-            Your browser does not support video.
-          </video>
-        </div>
-
-        <div class="media-item">
-          <h3>Focus Music</h3>
-          <audio controls>
-            <source src="media/study-music.mp3" type="audio/mpeg">
-            Your browser does not support audio.
-          </audio>
+          <div class="media-item">
+            <h3>Focus Music</h3>
+            <audio controls>
+              <source src="media/study-music.mp3" type="audio/mpeg">
+              Your browser does not support audio.
+            </audio>
+          </div>
         </div>
       </section>
 
