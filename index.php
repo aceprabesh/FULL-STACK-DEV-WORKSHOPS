@@ -63,155 +63,189 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
   <!-- top bar: logo + nav -->
   <header>
-    <a href="#home" class="logo">Study<span>Nest</span></a>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#beginner-courses">Beginner</a></li>
-        <li><a href="#resources">Resources</a></li>
-        <li><a href="#media">Multimedia</a></li>
-        <li><a href="#announcements">Announcements</a></li>
-      </ul>
-    </nav>
+    <div class="header-inner">
+      <a href="#home" class="logo">Study<span>Nest</span></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#beginner-courses">Beginner</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#media">Multimedia</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <div class="layout">
+  <div class="page-wrap">
 
-    <main>
-
-      <!-- hero / intro -->
-      <section id="home" class="hero">
-        <img src="images/library.jpg" alt="Library shelves filled with books">
-        <div class="hero-text">
-          <h1>Learn anytime, anywhere</h1>
-          <p>Free notes, courses and media to help you study and pass your exams.</p>
+    <!-- hero / intro -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <span class="hero-tag">5CS045 &middot; Student Learning Hub</span>
+        <h1>Learn anytime, anywhere</h1>
+        <p>Free notes, structured courses, and study media to help you stay consistent and pass your exams.</p>
+        <div class="hero-actions">
           <a href="#courses" class="btn">Browse courses</a>
+          <a href="#beginner-courses" class="btn btn-secondary">Start as beginner</a>
         </div>
-      </section>
+      </div>
+      <div class="hero-media">
+        <img src="images/library.jpg" alt="Library shelves filled with books">
+      </div>
+    </section>
 
-      <!-- course grid -->
-      <section id="courses">
-        <h2>Courses</h2>
-        <div class="course-grid">
-          <?php foreach ($featuredCourses as $course): ?>
-            <article class="course">
-              <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
-              <span class="course-meta">
-                <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
-              </span>
-              <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
-              <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
-              <a href="#">View course</a>
-            </article>
-          <?php endforeach; ?>
-        </div>
-      </section>
+    <div class="layout">
 
-      <!-- beginner courses (array_filter) -->
-      <section id="beginner-courses">
-        <h2>Beginner Courses</h2>
-        <div class="course-grid">
-          <?php foreach ($beginnerCourses as $course): ?>
-            <article class="course">
-              <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
-              <span class="course-meta">
-                <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
-              </span>
-              <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
-              <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
-              <a href="#">View course</a>
-            </article>
-          <?php endforeach; ?>
-        </div>
-      </section>
+      <main>
 
-      <!-- course at a glance (array_map + array_reduce) -->
-      <section id="course-glance">
-        <h2>Course at a Glance</h2>
-        <div class="glance-card">
-          <ul class="glance-list">
-            <?php foreach ($courseSummaries as $summary): ?>
-              <li><?= htmlspecialchars($summary, ENT_QUOTES, "UTF-8") ?></li>
+        <!-- course grid -->
+        <section id="courses">
+          <div class="section-head">
+            <h2>Courses</h2>
+            <span class="section-count"><?= count($featuredCourses) ?> modules</span>
+          </div>
+          <div class="course-grid">
+            <?php foreach ($featuredCourses as $course): ?>
+              <article class="course">
+                <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
+                <div class="course-body">
+                  <span class="course-meta <?= strtolower($course["category"]["Level"]) === "beginner" ? "is-beginner" : "" ?>">
+                    <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
+                  </span>
+                  <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
+                  <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
+                  <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
             <?php endforeach; ?>
+          </div>
+        </section>
+
+        <!-- beginner courses (array_filter) -->
+        <section id="beginner-courses">
+          <div class="section-head">
+            <h2>Beginner Courses</h2>
+            <span class="section-count"><?= count($beginnerCourses) ?> starter tracks</span>
+          </div>
+          <div class="course-grid">
+            <?php foreach ($beginnerCourses as $course): ?>
+              <article class="course">
+                <img src="<?= htmlspecialchars($course["image"], ENT_QUOTES, "UTF-8") ?>" alt="<?= htmlspecialchars($course["alt"], ENT_QUOTES, "UTF-8") ?>">
+                <div class="course-body">
+                  <span class="course-meta is-beginner">
+                    <?= htmlspecialchars($course["category"]["Level"], ENT_QUOTES, "UTF-8") ?> &middot; <?= htmlspecialchars($course["category"]["Length"], ENT_QUOTES, "UTF-8") ?>
+                  </span>
+                  <h3><?= htmlspecialchars($course["title"], ENT_QUOTES, "UTF-8") ?></h3>
+                  <p><?= htmlspecialchars($course["description"], ENT_QUOTES, "UTF-8") ?></p>
+                  <a href="#">View course <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        </section>
+
+        <!-- course at a glance (array_map + array_reduce) -->
+        <section id="course-glance">
+          <div class="section-head">
+            <h2>Course at a Glance</h2>
+            <span class="section-count"><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?> total</span>
+          </div>
+          <div class="glance-card">
+            <ul class="glance-list">
+              <?php foreach ($courseSummaries as $summary): ?>
+                <li><?= htmlspecialchars($summary, ENT_QUOTES, "UTF-8") ?></li>
+              <?php endforeach; ?>
+            </ul>
+            <p class="total-time">Total study time: <strong><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?></strong></p>
+          </div>
+        </section>
+
+        <!-- downloadable materials -->
+        <section id="resources">
+          <div class="section-head">
+            <h2>Study Materials</h2>
+            <span class="section-count">Downloads</span>
+          </div>
+          <div class="resource-list">
+
+            <article class="resource">
+              <figure>
+                <img src="images/book.jpg" alt="Open book on a desk">
+                <figcaption>Lecture Notes</figcaption>
+              </figure>
+              <p>Weekly notes for every module, ready to download.</p>
+            </article>
+
+            <article class="resource">
+              <figure>
+                <img src="images/laptop.jpg" alt="Student typing on a laptop">
+                <figcaption>Practice Exercises</figcaption>
+              </figure>
+              <p>Short exercises to check your understanding after each topic.</p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- video + audio -->
+        <section id="media">
+          <div class="section-head">
+            <h2>Multimedia</h2>
+            <span class="section-count">Video &amp; Audio</span>
+          </div>
+          <div class="media-grid">
+            <div class="media-item">
+              <h3>Study Tip Video</h3>
+              <video controls poster="images/laptop.jpg">
+                <source src="media/study-clip.mp4" type="video/mp4">
+                Your browser does not support video.
+              </video>
+            </div>
+
+            <div class="media-item">
+              <h3>Focus Music</h3>
+              <audio controls>
+                <source src="media/study-music.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+              </audio>
+            </div>
+          </div>
+        </section>
+
+        <!-- announcements -->
+        <section id="announcements">
+          <div class="section-head">
+            <h2>Announcements</h2>
+            <span class="section-count">Latest updates</span>
+          </div>
+          <ul class="announcement-list">
+            <li><strong>12 Jan</strong><span>New database module notes added.</span></li>
+            <li><strong>05 Jan</strong><span>Library opens late during exam week.</span></li>
+            <li><strong>28 Dec</strong><span>Winter break starts.</span></li>
           </ul>
-          <p class="total-time">Total study time: <strong><?= htmlspecialchars(formatDuration($totalWeeks), ENT_QUOTES, "UTF-8") ?></strong></p>
-        </div>
-      </section>
+        </section>
 
-      <!-- downloadable materials -->
-      <section id="resources">
-        <h2>Study Materials</h2>
-        <div class="resource-list">
+      </main>
 
-          <article class="resource">
-            <figure>
-              <img src="images/book.jpg" alt="Open book on a desk">
-              <figcaption>Lecture Notes</figcaption>
-            </figure>
-            <p>Weekly notes for every module, ready to download.</p>
-          </article>
-
-          <article class="resource">
-            <figure>
-              <img src="images/laptop.jpg" alt="Student typing on a laptop">
-              <figcaption>Practice Exercises</figcaption>
-            </figure>
-            <p>Short exercises to check your understanding after each topic.</p>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- video + audio -->
-      <section id="media">
-        <h2>Multimedia</h2>
-        <div class="media-grid">
-          <div class="media-item">
-            <h3>Study Tip Video</h3>
-            <video controls poster="images/laptop.jpg">
-              <source src="media/study-clip.mp4" type="video/mp4">
-              Your browser does not support video.
-            </video>
-          </div>
-
-          <div class="media-item">
-            <h3>Focus Music</h3>
-            <audio controls>
-              <source src="media/study-music.mp3" type="audio/mpeg">
-              Your browser does not support audio.
-            </audio>
-          </div>
-        </div>
-      </section>
-
-      <!-- announcements -->
-      <section id="announcements">
-        <h2>Announcements</h2>
-        <ul class="announcement-list">
-          <li><strong>12 Jan</strong> - New database module notes added.</li>
-          <li><strong>05 Jan</strong> - Library opens late during exam week.</li>
-          <li><strong>28 Dec</strong> - Winter break starts.</li>
+      <!-- sidebar -->
+      <aside>
+        <h2>On This Page</h2>
+        <ul class="jump-list">
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#beginner-courses">Beginner courses</a></li>
+          <li><a href="#course-glance">Course at a glance</a></li>
+          <li><a href="#resources">Study materials</a></li>
+          <li><a href="#media">Multimedia</a></li>
+          <li><a href="#announcements">Announcements</a></li>
         </ul>
-      </section>
 
-    </main>
+        <h2>About</h2>
+        <p class="about-text">StudyNest is a small, student-run collection of notes, courses and media, built to make studying a bit less chaotic.</p>
+      </aside>
 
-    <!-- sidebar -->
-    <aside>
-      <h2>On This Page</h2>
-      <ul class="jump-list">
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#beginner-courses">Beginner courses</a></li>
-        <li><a href="#course-glance">Course at a glance</a></li>
-        <li><a href="#resources">Study materials</a></li>
-        <li><a href="#media">Multimedia</a></li>
-        <li><a href="#announcements">Announcements</a></li>
-      </ul>
-
-      <h2>About</h2>
-      <p class="about-text">StudyNest is a small, student-run collection of notes, courses and media, built to make studying a bit less chaotic.</p>
-    </aside>
+    </div>
 
   </div>
 
